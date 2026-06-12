@@ -1,182 +1,111 @@
 # Estructuras de Datos y Algoritmos: Árboles y Grafos
 
-A continuación se presenta toda la información recopilada de los documentos, estructurada detalladamente en formato Markdown.
+## 1. Estructuras Jerárquicas: Árboles Generales y Binarios
 
-## 1. Conceptos Básicos de Árboles
-Un árbol es una estructura de datos compuesta por diversos elementos [1]. Sus principales componentes y conceptos son:
+Un **árbol** es un Tipo de Dato Abstracto (TDA) jerárquico y no lineal utilizado para organizar información estructurada a través de elementos llamados **nodos** conectados por enlaces denominados **aristas**.
 
-*   **Nodo**: Cada uno de los elementos del árbol que no son conexiones [2].
-*   **Arista**: Relación que une dos nodos, usualmente representada por flechas [3].
-*   **Raíz**: Es el único nodo que no tiene padre (por ejemplo, el nodo inicial desde donde parte el árbol) [4].
-*   **Hoja**: Un nodo hoja es aquel que no tiene hijos [5].
-*   **Hermanos**: Dos o más nodos que tienen el mismo padre [6].
-*   **Primos**: Se les llama nodos primos a los hijos de dos hermanos [7].
-*   **Descendencia**: Se dice que un nodo es descendiente de otro cuando se puede llegar a él a través de los caminos (flechas) del árbol [8].
-*   **Profundidad**: Es la distancia desde cada nodo al nodo raíz, en términos de aristas [9].
-*   **Camino**: Es la secuencia de nodos y aristas que conectan un nodo con su descendiente [10].
-*   **Altura**: Es el número de aristas entre un nodo y la hoja más lejana alcanzable. Todos los nodos tienen altura, a excepción de las hojas [11].
+### Componentes Clave
 
----
+- **Raíz:** Es el único nodo superior del árbol que no tiene un nodo padre.
+- **Padre / Hijo:** Relación directa generada por una arista; la base es el padre y la punta de la flecha es el hijo.
+- **Hoja:** Todo nodo terminal que carece por completo de hijos.
+- **Hermanos:** Nodos que comparten exactamente el mismo padre.
+- **Primos:** Nodos cuyos respectivos padres son hermanos entre sí.
+- **Descendencia:** Conjunto de nodos alcanzables a través de los caminos del árbol.
 
-## 2. Árboles Binarios (Binary Trees)
-Son árboles en donde cada nodo tiene **entre 0 y 2 hijos** [12].
-*   **Composición**: Cada nodo contiene uno o varios datos, un puntero al hijo izquierdo y un puntero al hijo derecho [12].
+### Métricas Estructuradas
 
-### Implementación en C
-La estructura básica de un nodo en C se define de la siguiente manera [3]:
-```c
-#include <stdio.h>
-#include <stdlib.h>
+- **Profundidad o Nivel:** Distancia medida en aristas desde el nodo raíz (la raíz se sitúa siempre en el Nivel 0).
+- **Camino:** Secuencia contigua de nodos y aristas que conectan un nodo con un descendiente.
+- **Altura:** Número de aristas entre un nodo y la hoja más lejana alcanzable.
 
-struct node{
-    int data;
-    struct node *left;
-    struct node *right;
-};
-```
+## 2. Árboles Binarios y sus Recorridos
 
-Para crear y agregar nodos manualmente de forma básica [4]:
-```c
-int main(){
-    struct node *root = NULL;
-    struct node *tmp = (struct node *)malloc(sizeof(struct node));
-    tmp->data = 0;
-    tmp->left = NULL;
-    tmp->right = NULL;
-    root = tmp;
+Un **árbol binario** es aquel donde cada nodo posee un límite estricto de entre 0 y 2 hijos (Hijo Izquierdo e Hijo Derecho).
 
-    // Agregar un nodo a la izquierda
-    tmp = (struct node *)malloc(sizeof(struct node));
-    tmp->data = 2;
-    tmp->left = NULL;
-    tmp->right = NULL;
-    root->left = tmp;
+- **Árbol Lleno (Full):** Estructura donde todos los nodos tienen exactamente 0 o 2 hijos (Materia visual de Clase Arboles.svg).
+- **Árbol Completo (Complete):** Estructura donde todos los niveles están totalmente llenos, a excepción del último, el cual se completa de izquierda a derecha (Materia visual de Clase Arboles.svg).
 
-    // Agregar un nodo a la derecha
-    tmp = (struct node *)malloc(sizeof(struct node));
-    tmp->data = 7;
-    tmp->left = NULL;
-    tmp->right = NULL;
-    root->right = tmp;
-}
-```
+### Métodos de Recorrido
 
-### Recorridos Típicos en Árboles Binarios
-Para mostrar y recorrer los nodos de un árbol existen tres recorridos principales (donde R = raíz, I = Sub-árbol izquierdo, D = Sub-árbol derecho) [5]:
-1.  **Preorden**: R, I, D [5].
-2.  **Inorden**: I, R, D [5].
-3.  **Postorden**: I, D, R [5].
+Son algoritmos recursivos sistemáticos utilizados para visitar todos los nodos:
 
-Función recursiva de ejemplo para mostrar nodos [5]:
-```c
-void show_nodes(struct node *root){
-    if(root->left != NULL) show_nodes(root->left);
-    printf("%i ",root->data);
-    if(root->right != NULL) show_nodes(root->right);
-}
-```
+- **Preorden (R - I - D):** Se visita primero la Raíz, luego el subárbol Izquierdo y al final el Derecho.
+- **Inorden (I - R - D):** Se recorre el subárbol Izquierdo, se procesa la Raíz y concluye con el Derecho.
+- **Postorden (I - D - R):** Se procesa el subárbol Izquierdo, luego el Derecho y finalmente la Raíz.
 
----
+## 3. Árboles Binarios de Búsqueda (ABB / BST)
 
-## 3. Árboles Binarios de Búsqueda (BST)
-El Árbol Binario de Búsqueda (Binary Search Tree) es una variación que busca mantener un orden para disminuir la complejidad temporal [11, 12].
-*   **Regla principal**: Todos los elementos a la izquierda de un nodo (hijos, nietos, etc.) son **menores** que él, y todos los elementos a la derecha son **mayores** [12].
-*   La creación de un nodo es exactamente igual que en un árbol binario estándar [8].
+Un **Árbol Binario de Búsqueda (ABB)** introduce una regla estricta de orden posicional para optimizar las operaciones de localización de datos:
 
-### Inserción en un BST
-Para agregar un nodo en un BST, se evalúa si el dato es menor o mayor que el nodo actual, navegando recursivamente hasta encontrar una posición vacía (`NULL`) [10]:
-```c
-struct node* insert(struct node* node, int data) {
-    if (node == NULL) return newNode(data);
-    if (data < node->data)
-        node->left  = insert(node->left, data);
-    else if (data > node->data)
-        node->right = insert(node->right, data);
-    return node;
-}
-```
+- **Regla de Oro:** Para cualquier nodo, todos los elementos de su subárbol izquierdo deben ser **menores o iguales** a él, y todos los de su subárbol derecho deben ser **mayores**.
+- **Propiedad del Inorden:** Al ejecutar un recorrido Inorden en un ABB, los elementos siempre se devuelven ordenados matemáticamente de menor a mayor (Materia visual de Clases AVL.svg).
 
-### Eliminación de un Nodo en un BST
-Existen distintas reglas según el nodo que se desee eliminar [6]:
-1.  Si el nodo es **hoja**, simplemente se elimina [6].
-2.  Si el nodo tiene **un hijo**, se elimina y su posición es tomada por su hijo [6].
-3.  Si el nodo tiene **más de dos hijos**, hay varias opciones que buscan mantener la altura del árbol:
-    *   El nodo eliminado es reemplazado por el elemento más profundo de la derecha [6].
-    *   El nodo eliminado es reemplazado por el elemento más profundo de la izquierda [7].
+### Operaciones Principales
 
-Código auxiliar para encontrar el valor máximo de un sub-árbol [9]:
-```c
-struct node * maxValueNode(struct node* node) {
-    struct node* it = node;
-    while (it && it->right != NULL) {
-        it = it->right;
-    }
-    return it;
-}
-```
+#### Inserción
+Se compara recursivamente el nuevo elemento con el nodo actual. Si es menor, se desciende por la izquierda; si es mayor, por la derecha, repitiendo el proceso hasta hallar un espacio vacío (NULL).
 
-### Ejemplos de Recorridos (Ejercicios Prácticos)
-Dado un árbol BST con raíz 45, hijos 20 y 70, etc. [13, 14]:
-*   **InOrder**: 5, 10, 15, 20, 25, 30, 35, 45, 55, 60, 65, 70, 80, 85, 90 [15].
-*   **PreOrder**: 45, 20, 10, 5, 15, 30, 25, 35, 70, 60, 55, 65, 85, 80, 90 [14].
-*   Otro ejemplo con PostOrder: 7, 15, 12, 26, 29, 41, 34, 18, 60, 74, 67, 88, 95, 91, 82, 50 [16].
+#### Eliminación
+Contempla tres escenarios operativos diferentes:
+- **El nodo es hoja:** Se elimina y libera de la memoria directamente.
+- **El nodo tiene un solo hijo:** Se borra el nodo y su único hijo toma directamente su lugar en la estructura.
+- **El nodo tiene dos hijos:** Se debe buscar un reemplazo idóneo para no romper la propiedad de orden del ABB. Se puede sustituir por el **mayor valor del subárbol izquierdo** (predecesor) o el **menor valor del subárbol derecho** (sucesor inorden).
 
----
+## 4. Árboles Auto-balanceados AVL
 
-## 4. Árboles AVL (Adelson-Velsky and Landis)
-Son Árboles Binarios de Búsqueda **auto-balanceados** [9]. Permiten balancear el árbol tanto en la inserción como en el borrado, asegurando que la complejidad temporal sea la más pequeña posible [10, 11].
-*   **Condición de balanceo**: Las alturas de los dos hijos (sub-árboles) de cualquier nodo tienen una diferencia de **a lo más 1** [10, 17, 18].
+Cuando un ABB recibe datos en orden secuencial (por ejemplo: 9, 13, 88, 89...), pierde su estructura ramificada y se degrada en una lista lineal perdiendo su eficiencia temporal (Materia visual de Clases AVL.svg). Los **árboles AVL** solucionan esto auto-balanceándose dinámicamente.
 
-### Rotaciones AVL
-Al agregar un nodo como en un BST normal, se revisa la diferencia de alturas. Si el balance se rompe, se debe rotar el sub-árbol hacia la izquierda o derecha según corresponda [10].
+### Factor de Balance (FB)
 
-Existen rotaciones simples y dobles:
-*   **Rotación doble izquierda-derecha (LR)**: Consiste en hacer primero una rotación simple a la izquierda en el hijo izquierdo, y luego una rotación simple a la derecha en el nodo raíz [19].
-```c
-RotarDobleIzquierdaDerecha(AVL A){
-    A->izq = RotarSimpleIzquierda(A->izq);
-    A = RotarSimpleDerecha(A);
-    return A;
-}
-```
-*   **Rotación doble derecha-izquierda (RL)**: Consiste en hacer primero una rotación simple a la derecha en el hijo derecho, y luego una rotación simple a la izquierda en el nodo raíz [19].
-```c
-RotarDobleDerechaIzquierda(AVL A){
-    A->der = RotarSimpleDerecha(A->der);
-    A = RotarSimpleIzquierda(A);
-    return A;
-}
-```
+Es el indicador clave que mide la diferencia de alturas de los subárboles de un nodo:
 
-*Ejemplos de creación de árboles AVL* [16, 20]:
-*   Al insertar: 4, 61, 6, 40, 91, 79, 76, 75, 51, 83, 22.
-    *   Insertar 6: Caso RL en nodo 4.
-    *   Insertar 79: Caso RR en nodo 6 (Rotación simple izquierda).
-    *   Insertar 76: Caso LL en nodo 91 (Rotación simple derecha).
-*   Al insertar: 74, 46, 59, 35, 85, 71, 78, 94, 1, 50, 95.
-    *   Insertar 59: Caso LR en nodo 74.
-    *   Insertar 1: Caso LL en nodo 46.
-    *   Insertar 95: Caso RR en nodo 74.
+$$FB = \text{Altura}_{\text{izq}} - \text{Altura}_{\text{der}}$$
 
-**Comparativa general**: Un Árbol AVL no siempre será "mejor" que uno sin balancear de manera absoluta, ya que depende del caso de uso. Las operaciones de inserción pueden tomar más tiempo en un AVL debido a las rotaciones requeridas para mantener el balance, pero compensan haciendo las búsquedas más rápidas y consistentes [21, 22].
+### Condición de Balanceo
 
----
+Un árbol se considera balanceado si en todos sus nodos se cumple que el $FB$ pertenece al conjunto $\{-1, 0, 1\}$. Si un nodo alcanza un $FB \ge 2$ o $FB \le -2$, se debe corregir mediante **rotaciones**.
 
-## 5. Grafos y sus Algoritmos
+### Los 4 Casos de Rotación
 
-### Conceptos de Grafos
-*   Buscar una conexión en una **lista de adyacencia** tiene una complejidad algorítmica de **$O(n)$** (o depende del largo de la lista particular del nodo) [23, 24].
+1. **Caso Izquierda-Izquierda (Left-Left Case):** El nodo está desbalanceado hacia la izquierda. Se soluciona aplicando una **Rotación Simple Derecha**.
+2. **Caso Derecha-Derecha (Right-Right Case):** El nodo está desbalanceado hacia la derecha. Se soluciona aplicando una **Rotación Simple Izquierda**.
+3. **Caso Izquierda-Derecha (Left-Right Case):** Desbalance en zigzag. Primero se aplica una rotación simple izquierda sobre el hijo izquierdo, y luego una rotación simple derecha sobre la raíz desbalanceada.
+4. **Caso Derecha-Izquierda (Right-Left Case):** Desbalance en zigzag inverso. Primero se aplica una rotación simple derecha sobre el hijo derecho, y luego una rotación simple izquierda sobre la raíz desbalanceada.
 
-### Algoritmos para Árbol de Expansión Mínima (MST)
-El objetivo de un Árbol de Expansión Mínima es conectar todos los nodos de un grafo sin formar ciclos, minimizando la suma del peso de las aristas [25, 26]. 
-Tanto el algoritmo de Prim como el de Kruskal se usan para este propósito, pero pueden comportarse distinto en caso de empates de peso: Kruskal siempre generará el mismo *spanning tree*, mientras que Prim puede variar dependiendo del nodo desde el cual se inicie el algoritmo [27, 28].
+## 5. Teoría de Grafos y Modelos de Representación
 
-1.  **Algoritmo de Kruskal**: Se seleccionan secuencialmente las aristas de menor peso global, siempre y cuando no formen un ciclo en el árbol parcial que se está construyendo [29, 30].
-2.  **Algoritmo de Prim**: Se comienza en un nodo arbitrario y, en cada paso, se selecciona la arista de menor peso que conecta un nodo del árbol parcial con un nodo fuera de él [30, 31].
-    *   Ejemplo de recorrido Prim: Se utiliza una tabla con atributos `{distancia, padre}`, donde la distancia representa el menor peso desde el árbol construido al nodo en cuestión [30]. 
-    *   *Ejemplo de resultado de MST*: Aristas seleccionadas `{A−C, C−E, A−B, B−D, E−F, F−G, G−H}` dando un costo total de 37 [30, 31].
+Un **grafo** es una estructura relacional no lineal definida por el par ordenado $G = (V, E)$, donde $V$ representa a los **vértices** (nodos) y $E$ a las **aristas** (enlaces) (Materia visual de Clase Grafos.svg).
 
-### Algoritmo de Dijkstra
-Sirve para encontrar los **caminos más cortos (mínimos)** desde un nodo origen (por ejemplo, el nodo A) hacia todos los demás nodos de un grafo [25, 26, 31]. 
-*   Utiliza una tabla iterativa que actualiza el conjunto de nodos visitados y un arreglo de tuplas de la forma `{distancia_acumulada, nodo_padre, visitado}` [32, 33]. 
-*   En cada iteración, se selecciona el nodo no visitado con la distancia acumulada más pequeña, y se exploran sus vecinos para relajar (minimizar) sus distancias desde el origen [32].
+### Clasificaciones Fundamentales
+
+- **Dirigido (Dígrafo) vs. No Dirigido:** En los dirigidos las aristas tienen un sentido único (flechas); en los no dirigidos, las relaciones son bidireccionales y simétricas (Materia visual de Clase Grafos.svg).
+- **Ponderado vs. No Ponderado:** En los ponderados, cada arista posee un costo, peso o distancia numérica asociada; los no ponderados carecen de valores diferenciales (Materia visual de Clase Grafos.svg).
+- **Conexo vs. No Conexo:** Un grafo es conexo si existe al menos un camino para viajar entre cualquier par de vértices; si tiene secciones o nodos aislados, es no conexo (Materia visual de Clase Grafos.svg).
+- **Grafo Completo:** Estructura donde absolutamente todos los vértices están conectados de forma directa entre sí (Materia visual de Clase Grafos.svg).
+
+### Formas de Almacenamiento en Memoria
+
+- **Matriz de Adyacencia:** Matriz bidimensional de tamaño $|V| \times |V|$. Las celdas guardan un 1 (o el costo/peso si es ponderado) si hay conexión, y 0 (o $\infty$) si no la hay (Materia visual de Clase Grafos.svg). Es simétrica en grafos no dirigidos (Materia visual de Clase Grafos.svg).
+- **Lista de Adyacencia:** Un vector dinámico de listas enlazadas donde cada posición representa un vértice y contiene exclusivamente la lista de sus vecinos directos (Materia visual de Clase Grafos.svg). Ahorra memoria en grafos con pocas conexiones (Materia visual de Clase Grafos.svg).
+
+## 6. Algoritmos de Recorrido y Optimización en Grafos
+
+### Búsquedas Ciegas (Recorridos)
+
+- **Búsqueda en Anchura (BFS):** Explora el grafo de manera concéntrica nivel por nivel utilizando una **Cola FIFO (OPEN)** (Materia visual de Clase Grafos 2.svg). Garantiza hallar el camino mínimo en cantidad de pasos en grafos de costo uniforme (Materia visual de Clase Grafos 2.svg).
+- **Búsqueda en Profundidad (DFS):** Explora adentrándose lo máximo posible en una sola rama antes de retroceder (backtracking) empleando una **Pila LIFO (OPEN)** (Materia visual de Clase Grafos 2.svg).
+
+### Árbol de Expansión Mínima (MST)
+
+Un **MST** es un subgrafo que conecta todos los vértices de un grafo ponderado no dirigido sin formar ciclos, minimizando la suma total de los pesos de las aristas (Materia visual de Clase Grafos.svg).
+
+- **Algoritmo de Kruskal:** Enfoque greedy (codicioso) enfocado en las aristas. Ordena todas las conexiones del grafo de menor a mayor peso y las va uniendo secuencialmente, utilizando estructuras de conjuntos disjuntos (Disjoint-Sets) para descartar aquellas aristas que formen ciclos (Materia visual de Clase Grafos.svg).
+- **Algoritmo de Prim:** Enfoque greedy enfocado en los nodos. Comienza en un nodo raíz arbitrario y expande el árbol seleccionando de forma continua la arista más barata que conecte un nodo del árbol con un nodo vecino fuera de él, utilizando una cola de prioridad mínima (Materia visual de Clase Grafos.svg y Clase Grafos 2.svg).
+
+### Camino Mínimo (Algoritmo de Dijkstra)
+
+Diseñado por Edsger Dijkstra, este algoritmo calcula las rutas más cortas desde un único nodo origen hacia todos los demás vértices del grafo (Materia visual de Clase Grafos 2.svg).
+
+- **Condición:** Requiere obligatoriamente que los pesos de las aristas sean no negativos ($w \ge 0$) (Materia visual de Clase Grafos 2.svg).
+- **Mecánica:** Utiliza una cola de prioridad para extraer siempre el nodo con la menor distancia acumulada estimada. A partir de allí, realiza la **relajación de aristas**, evaluando si viajar hacia un nodo vecino a través del nodo actual disminuye el costo previamente conocido para actualizar la tabla de distancias y padres (Materia visual de Clase Grafos 2.svg).
